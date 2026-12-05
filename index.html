@@ -455,46 +455,20 @@
       grid-column: 1 / -1;
     }
 
-    /* อีกหน้า: หน้าเครดิตรีวิวลูกค้า (2 หน้า) */
+    /* หน้าเครดิตรีวิวลูกค้า (หน้าเดียว) */
     .credit-top-banner {
       background: linear-gradient(135deg, #fff5f6, #eef8f2);
       border: 1.5px solid var(--xmas-border);
       border-radius: 20px;
-      padding: 14px;
+      padding: 12px 14px;
       margin-bottom: 14px;
+      text-align: center;
     }
 
     .credit-page-heading {
       font-size: 18px;
       font-weight: 700;
       color: var(--xmas-red);
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .credit-page-switch {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .credit-page-btn {
-      border: 1.5px solid var(--xmas-border);
-      background: #ffffff;
-      color: var(--text-main);
-      border-radius: 14px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .credit-page-btn.active {
-      background: linear-gradient(135deg, var(--xmas-green), var(--xmas-pine));
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 10px rgba(31, 92, 62, 0.22);
     }
 
     .review-form-box {
@@ -563,27 +537,11 @@
       border-left-color: var(--xmas-green);
     }
 
-    .review-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
     .review-author {
       font-size: 13px;
       font-weight: 700;
       color: var(--xmas-red);
-    }
-
-    .review-page-tag {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--xmas-green);
-      background: #eef7f2;
-      padding: 2px 8px;
-      border-radius: 999px;
+      margin-bottom: 4px;
     }
 
     .review-text {
@@ -701,7 +659,7 @@
   <div class="xmas-ornament gold"></div>
 
   <div class="page-wrap">
-    <!-- แถบสลับหน้าระหว่าง "หน้าร้าน" กับ "หน้าเครดิตรีวิว" -->
+    <!-- แถบสลับหน้าระหว่าง "หน้าร้าน" กับ "เครดิตรีวิว" -->
     <div class="top-bar">
       <div class="main-page-tabs">
         <button type="button" class="main-page-btn active" id="tabBtnStore" onclick="switchTopView('store')">หน้าร้าน</button>
@@ -734,7 +692,7 @@
         <!-- 3. ช่องทางการติดต่อ (สูงสุด 3 ลิงก์) -->
         <div class="contact-section">
           <div class="section-label">
-            <span class="section-label-title">ช่องทางการติดต่อ</span>
+            <span class="section-label-title">open chat - เติมเกม</span>
           </div>
           <div class="contact-list" id="contactLinksList"></div>
         </div>
@@ -752,15 +710,11 @@
       </div>
     </div>
 
-    <!-- หน้า 2: หน้าเครดิตรีวิวลูกค้า (แยกต่างหาก แบ่งเป็น 2 หน้า) -->
+    <!-- หน้า 2: หน้าเครดิตรีวิวลูกค้า (หน้าเดียว ไม่มีแบ่งหน้า 1 / หน้า 2) -->
     <div class="view-section" id="view-credits">
       <div class="main-card">
         <div class="credit-top-banner">
           <div class="credit-page-heading">เครดิตรีวิวลูกค้า</div>
-          <div class="credit-page-switch">
-            <button type="button" class="credit-page-btn active" id="creditPageBtn1" onclick="switchCreditPage(1)">หน้า 1</button>
-            <button type="button" class="credit-page-btn" id="creditPageBtn2" onclick="switchCreditPage(2)">หน้า 2</button>
-          </div>
         </div>
 
         <div class="review-form-box">
@@ -835,7 +789,7 @@
           url: "https://line.me/ti/g2/LvvXu46TnClgkSntOgppjfEB6h8OgH2P7NGYBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
         },
         {
-          label: "Facebook",
+          label: "เติมเกม",
           url: "https://www.facebook.com/profile.php?id=100070216034252"
         }
       ]
@@ -861,29 +815,13 @@
         id: "rev_1",
         author: "ลูกค้าหอใน k6",
         comment: "ส่งไวมาก ตอบแชทเร็ว ของตรงปกตลอดเลยค่ะ",
-        page: 1,
         createdAtSec: 200
       },
       {
         id: "rev_2",
         author: "คุณมายด์",
         comment: "สั่งช่วงดึกก็ส่งให้ไวมาก เครดิตแน่นสุดๆ",
-        page: 1,
         createdAtSec: 190
-      },
-      {
-        id: "rev_3",
-        author: "คุณเอิร์ธ",
-        comment: "ของครบตรงตามที่แจ้งในโพสต์เลยครับ",
-        page: 2,
-        createdAtSec: 180
-      },
-      {
-        id: "rev_4",
-        author: "คุณพลอย",
-        comment: "บริการดีมากค่ะ แวะกลับมาอุดหนุนอีกแน่นอน",
-        page: 2,
-        createdAtSec: 170
       }
     ];
 
@@ -910,7 +848,6 @@
     let reviewsList = readCache(CACHE_KEYS.reviews, DEFAULT_REVIEWS);
 
     let selectedCategoryId = categoriesList[0]?.id || "pajamas";
-    let currentCreditPage = 1;
     let hasFirebaseCategories = false;
     let hasFirebasePosts = false;
     let hasFirebaseReviews = false;
@@ -1057,34 +994,16 @@
       `).join("");
     }
 
-    function switchCreditPage(pageNum) {
-      currentCreditPage = pageNum === 2 ? 2 : 1;
-      document.getElementById("creditPageBtn1").classList.toggle("active", currentCreditPage === 1);
-      document.getElementById("creditPageBtn2").classList.toggle("active", currentCreditPage === 2);
-      renderReviews();
-    }
-
-    function getReviewPageNumber(rev, index) {
-      if (Number(rev.page) === 2) return 2;
-      if (Number(rev.page) === 1) return 1;
-      return index < 4 ? 1 : 2;
-    }
-
     function renderReviews() {
       const box = document.getElementById("reviewsListBox");
-      const pageItems = reviewsList.filter((r, idx) => getReviewPageNumber(r, idx) === currentCreditPage);
-
-      if (!pageItems.length) {
-        box.innerHTML = `<div class="empty-posts-box">ยังไม่มีรีวิวในหน้า ${currentCreditPage} ค่ะ</div>`;
+      if (!reviewsList.length) {
+        box.innerHTML = `<div class="empty-posts-box">ยังไม่มีรีวิวเครดิตค่ะ</div>`;
         return;
       }
 
-      box.innerHTML = pageItems.map(r => `
+      box.innerHTML = reviewsList.map(r => `
         <div class="review-card">
-          <div class="review-top">
-            <span class="review-author">${escapeHTML(r.author || "ลูกค้า")}</span>
-            <span class="review-page-tag">หน้า ${currentCreditPage}</span>
-          </div>
+          <div class="review-author">${escapeHTML(r.author || "ลูกค้า")}</div>
           <div class="review-text">${escapeHTML(r.comment || "")}</div>
         </div>
       `).join("");
@@ -1111,7 +1030,6 @@
         id: tempId,
         author,
         comment,
-        page: currentCreditPage,
         createdAtSec: nowSec
       };
 
@@ -1126,7 +1044,6 @@
         await db.collection(REVIEWS_COL).doc(tempId).set({
           author,
           comment,
-          page: currentCreditPage,
           createdAtSec: nowSec,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
@@ -1203,7 +1120,7 @@
       renderPosts();
     });
 
-    // ซิงก์รีวิวลูกค้า 2 หน้าจาก Firestore แบบเรียลไทม์
+    // ซิงก์รีวิวลูกค้าจาก Firestore แบบเรียลไทม์
     db.collection(REVIEWS_COL).onSnapshot({ includeMetadataChanges: true }, snap => {
       if (!hasFirebaseReviews && snap.empty) {
         renderReviews();
