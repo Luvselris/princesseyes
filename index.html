@@ -66,6 +66,7 @@
       background: #ffffff;
       box-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 2px 6px rgba(142, 27, 41, 0.12);
       animation: snowDrift linear infinite;
+      will-change: transform;
     }
 
     .xmas-ornament {
@@ -245,10 +246,17 @@
       padding-left: 4px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
     }
 
-    .section-label::before {
+    .section-label-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label-title::before {
       content: "";
       width: 8px;
       height: 8px;
@@ -277,7 +285,7 @@
       font-size: 13.5px;
       font-weight: 600;
       box-shadow: 0 3px 10px rgba(142, 27, 41, 0.05);
-      transition: all 0.16s ease;
+      transition: all 0.14s ease;
     }
 
     .contact-link-btn:hover {
@@ -325,7 +333,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.14s ease;
     }
 
     .cat-btn.active {
@@ -349,7 +357,7 @@
       overflow: hidden;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(45, 30, 34, 0.06);
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
     .post-card:hover {
@@ -397,6 +405,136 @@
       background: #fffbfa;
       border: 1.5px dashed var(--xmas-border);
       border-radius: 18px;
+    }
+
+    /* ส่วนเครดิต / รีวิวลูกค้า 2 หน้า */
+    .credit-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .credit-page-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .credit-page-btn {
+      border: 1.5px solid var(--xmas-border);
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .credit-page-btn.active {
+      background: linear-gradient(135deg, var(--xmas-green), var(--xmas-pine));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 10px rgba(31, 92, 62, 0.22);
+    }
+
+    .review-form-box {
+      background: linear-gradient(135deg, #fff9f8, #f3faf6);
+      border: 1.5px solid var(--xmas-border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .review-input,
+    .review-textarea {
+      width: 100%;
+      border: 1.5px solid var(--xmas-border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .review-input:focus,
+    .review-textarea:focus {
+      border-color: var(--xmas-crimson);
+    }
+
+    .review-textarea {
+      min-height: 64px;
+      resize: vertical;
+    }
+
+    .review-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--xmas-crimson), var(--xmas-red));
+      cursor: pointer;
+    }
+
+    .review-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1.5px solid #edd5d0;
+      border-left: 4px solid var(--xmas-crimson);
+      border-radius: 15px;
+      padding: 10px 12px;
+      box-shadow: 0 3px 10px rgba(72, 18, 26, 0.04);
+    }
+
+    .review-card:nth-child(even) {
+      border-left-color: var(--xmas-green);
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .review-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--xmas-red);
+    }
+
+    .review-page-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--xmas-green);
+      background: #eef7f2;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-main);
+      white-space: pre-line;
     }
 
     /* โมดอลดูรายละเอียดโพสต์แบบเต็มขนาดรูปจริง */
@@ -533,7 +671,9 @@
 
       <!-- 3. ช่องทางการติดต่อ (สูงสุด 3 ลิงก์) -->
       <div class="contact-section">
-        <div class="section-label">open chat</div>
+        <div class="section-label">
+          <span class="section-label-title">ช่องทางการติดต่อ</span>
+        </div>
         <div class="contact-list" id="contactLinksList"></div>
       </div>
 
@@ -541,9 +681,32 @@
 
       <!-- 4. หมวดหมู่ให้กดเลือก & โพสต์ขนาด 1:1 -->
       <div>
-        <div class="section-label">หมวดหมู่สินค้า</div>
+        <div class="section-label">
+          <span class="section-label-title">หมวดหมู่สินค้า</span>
+        </div>
         <div class="category-bar" id="categoryBar"></div>
         <div class="posts-grid" id="postsGrid"></div>
+      </div>
+
+      <hr class="divider-line">
+
+      <!-- 5. หน้าเครดิต / รีวิวลูกค้า (2 หน้า) -->
+      <div>
+        <div class="credit-header-row">
+          <span class="section-label-title" style="font-size:13px; font-weight:700; color:var(--xmas-green);">เครดิตรีวิวลูกค้า</span>
+          <div class="credit-page-switch">
+            <button type="button" class="credit-page-btn active" id="creditPageBtn1" onclick="switchCreditPage(1)">หน้า 1</button>
+            <button type="button" class="credit-page-btn" id="creditPageBtn2" onclick="switchCreditPage(2)">หน้า 2</button>
+          </div>
+        </div>
+
+        <div class="review-form-box">
+          <input type="text" class="review-input" id="reviewerNameInput" placeholder="ชื่อหรือยูสเซอร์ผู้รีวิว">
+          <textarea class="review-textarea" id="reviewTextInput" placeholder="เขียนรีวิวเครดิตการสั่งซื้อกับทางร้าน"></textarea>
+          <button type="button" class="review-submit-btn" id="submitReviewBtn" onclick="submitCustomerReview()">ส่งรีวิวเครดิต</button>
+        </div>
+
+        <div class="reviews-list" id="reviewsListBox"></div>
       </div>
     </div>
   </div>
@@ -584,6 +747,14 @@
     const SITE_DOC = ["princess_xmas_site", "config"];
     const CATS_COL = "princess_xmas_categories";
     const POSTS_COL = "princess_xmas_posts";
+    const REVIEWS_COL = "princess_xmas_reviews";
+
+    const CACHE_KEYS = {
+      config: "px_xmas_cache_config_v1",
+      cats: "px_xmas_cache_cats_v1",
+      posts: "px_xmas_cache_posts_v1",
+      reviews: "px_xmas_cache_reviews_v1"
+    };
 
     const DEFAULT_CONFIG = {
       shopName: "princess eyes x Lovebox k6",
@@ -599,6 +770,10 @@
         {
           label: "โอเพ่นแชท ถุงยาง บุหรี่",
           url: "https://line.me/ti/g2/LvvXu46TnClgkSntOgppjfEB6h8OgH2P7NGYBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+        },
+        {
+          label: "เติมเกม",
+          url: "https://www.facebook.com/profile.php?id=100070216034252"
         }
       ]
     };
@@ -618,11 +793,64 @@
       }
     ];
 
-    let categoriesList = [...DEFAULT_CATEGORIES];
-    let postsList = [...DEFAULT_POSTS];
-    let selectedCategoryId = "pajamas";
+    const DEFAULT_REVIEWS = [
+      {
+        id: "rev_1",
+        author: "ลูกค้าหอใน k6",
+        comment: "ส่งไวมาก ตอบแชทเร็ว ของตรงปกตลอดเลยค่ะ",
+        page: 1,
+        createdAtSec: 200
+      },
+      {
+        id: "rev_2",
+        author: "คุณมายด์",
+        comment: "สั่งช่วงดึกก็ส่งให้ไวมาก เครดิตแน่นสุดๆ",
+        page: 1,
+        createdAtSec: 190
+      },
+      {
+        id: "rev_3",
+        author: "คุณเอิร์ธ",
+        comment: "ของครบตรงตามที่แจ้งในโพสต์เลยครับ",
+        page: 2,
+        createdAtSec: 180
+      },
+      {
+        id: "rev_4",
+        author: "คุณพลอย",
+        comment: "บริการดีมากค่ะ แวะกลับมาอุดหนุนอีกแน่นอน",
+        page: 2,
+        createdAtSec: 170
+      }
+    ];
+
+    function readCache(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeCache(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    let currentConfig = readCache(CACHE_KEYS.config, DEFAULT_CONFIG);
+    let categoriesList = readCache(CACHE_KEYS.cats, DEFAULT_CATEGORIES);
+    let postsList = readCache(CACHE_KEYS.posts, DEFAULT_POSTS);
+    let reviewsList = readCache(CACHE_KEYS.reviews, DEFAULT_REVIEWS);
+
+    let selectedCategoryId = categoriesList[0]?.id || "pajamas";
+    let currentCreditPage = 1;
     let hasFirebaseCategories = false;
     let hasFirebasePosts = false;
+    let hasFirebaseReviews = false;
 
     const audioEl = document.getElementById("bgMusic");
     const musicBtnEl = document.getElementById("musicToggleBtn");
@@ -664,6 +892,31 @@
       return escapeHTML(str).replace(/'/g, "&#39;");
     }
 
+    function applyShopConfigToDOM(d) {
+      if (!d) return;
+      if (d.shopName) {
+        document.getElementById("shopName").textContent = d.shopName;
+        document.getElementById("pageTitle").textContent = d.shopName;
+      }
+      if (d.shopBio !== undefined) {
+        document.getElementById("shopBio").textContent = d.shopBio;
+      }
+      if (d.bannerUrl) {
+        const bannerEl = document.getElementById("shopBanner");
+        if (bannerEl.src !== d.bannerUrl) bannerEl.src = d.bannerUrl;
+      }
+      if (d.profileUrl) {
+        const profileEl = document.getElementById("shopProfile");
+        if (profileEl.src !== d.profileUrl) profileEl.src = d.profileUrl;
+      }
+      if (Array.isArray(d.contacts)) {
+        renderContacts(d.contacts);
+      }
+      if (d.musicUrl && audioEl.src !== d.musicUrl) {
+        audioEl.src = d.musicUrl;
+      }
+    }
+
     function renderContacts(contacts) {
       const listEl = document.getElementById("contactLinksList");
       const validLinks = (Array.isArray(contacts) ? contacts : [])
@@ -700,6 +953,7 @@
     }
 
     function selectCategory(catId) {
+      if (selectedCategoryId === catId) return;
       selectedCategoryId = catId;
       renderCategories();
       renderPosts();
@@ -722,13 +976,95 @@
 
       gridEl.innerHTML = filtered.map((post, idx) => `
         <div class="post-card" onclick="openPostDetail('${escapeAttr(post.id || String(idx))}')">
-          <img class="post-square-thumb" src="${escapeAttr(post.imageUrl)}" alt="${escapeAttr(post.title)}">
+          <img class="post-square-thumb" src="${escapeAttr(post.imageUrl)}" alt="${escapeAttr(post.title)}" loading="eager">
           <div class="post-card-meta">
             <div class="post-card-title">${escapeHTML(post.title || "สินค้า")}</div>
             <div class="post-card-price">${escapeHTML(formatPrice(post.price))}</div>
           </div>
         </div>
       `).join("");
+    }
+
+    function switchCreditPage(pageNum) {
+      currentCreditPage = pageNum === 2 ? 2 : 1;
+      document.getElementById("creditPageBtn1").classList.toggle("active", currentCreditPage === 1);
+      document.getElementById("creditPageBtn2").classList.toggle("active", currentCreditPage === 2);
+      renderReviews();
+    }
+
+    function getReviewPageNumber(rev, index) {
+      if (Number(rev.page) === 2) return 2;
+      if (Number(rev.page) === 1) return 1;
+      return index < 4 ? 1 : 2;
+    }
+
+    function renderReviews() {
+      const box = document.getElementById("reviewsListBox");
+      const pageItems = reviewsList.filter((r, idx) => getReviewPageNumber(r, idx) === currentCreditPage);
+
+      if (!pageItems.length) {
+        box.innerHTML = `<div class="empty-posts-box">ยังไม่มีรีวิวในหน้า ${currentCreditPage} ค่ะ</div>`;
+        return;
+      }
+
+      box.innerHTML = pageItems.map(r => `
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">${escapeHTML(r.author || "ลูกค้า")}</span>
+            <span class="review-page-tag">หน้า ${currentCreditPage}</span>
+          </div>
+          <div class="review-text">${escapeHTML(r.comment || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    async function submitCustomerReview() {
+      const authorInput = document.getElementById("reviewerNameInput");
+      const commentInput = document.getElementById("reviewTextInput");
+      const submitBtn = document.getElementById("submitReviewBtn");
+
+      const author = authorInput.value.trim() || "ลูกค้า";
+      const comment = commentInput.value.trim();
+
+      if (!comment) {
+        return alert("กรุณาพิมพ์ข้อความรีวิวก่อนกดส่งค่ะ");
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "กำลังส่งรีวิว...";
+
+      const nowSec = Math.floor(Date.now() / 1000);
+      const tempId = `rev_${Date.now()}`;
+      const newRev = {
+        id: tempId,
+        author,
+        comment,
+        page: currentCreditPage,
+        createdAtSec: nowSec
+      };
+
+      // แสดงผลทันทีบนหน้าจอและแคช
+      reviewsList = [newRev, ...reviewsList];
+      writeCache(CACHE_KEYS.reviews, reviewsList);
+      renderReviews();
+
+      authorInput.value = "";
+      commentInput.value = "";
+
+      try {
+        await db.collection(REVIEWS_COL).doc(tempId).set({
+          author,
+          comment,
+          page: currentCreditPage,
+          createdAtSec: nowSec,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) {
+        console.error(err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ส่งรีวิวเครดิต";
+      }
     }
 
     function openPostDetail(postId) {
@@ -752,63 +1088,62 @@
       }
     }
 
-    // แสดงข้อมูลเริ่มต้นทันทีก่อน
-    document.getElementById("shopName").textContent = DEFAULT_CONFIG.shopName;
-    document.getElementById("pageTitle").textContent = DEFAULT_CONFIG.shopName;
-    document.getElementById("shopBio").textContent = DEFAULT_CONFIG.shopBio;
-    document.getElementById("shopBanner").src = DEFAULT_CONFIG.bannerUrl;
-    document.getElementById("shopProfile").src = DEFAULT_CONFIG.profileUrl;
-    renderContacts(DEFAULT_CONFIG.contacts);
+    // แสดงข้อมูลจากแคช/เริ่มต้นทันที
+    applyShopConfigToDOM(currentConfig);
     renderCategories();
     renderPosts();
+    renderReviews();
 
-    // ซิงก์ข้อมูลร้านค้าจาก Firestore
-    db.collection(SITE_DOC[0]).doc(SITE_DOC[1]).onSnapshot(doc => {
+    // ซิงก์ข้อมูลร้านค้าจาก Firestore แบบเรียลไทม์และอัปเดตแคชทันที
+    db.collection(SITE_DOC[0]).doc(SITE_DOC[1]).onSnapshot({ includeMetadataChanges: true }, doc => {
       if (!doc.exists) return;
       const d = doc.data();
-      if (d.shopName) {
-        document.getElementById("shopName").textContent = d.shopName;
-        document.getElementById("pageTitle").textContent = d.shopName;
-      }
-      if (d.shopBio) {
-        document.getElementById("shopBio").textContent = d.shopBio;
-      }
-      if (d.bannerUrl) {
-        document.getElementById("shopBanner").src = d.bannerUrl;
-      }
-      if (d.profileUrl) {
-        document.getElementById("shopProfile").src = d.profileUrl;
-      }
-      if (Array.isArray(d.contacts)) {
-        renderContacts(d.contacts);
-      }
-      if (d.musicUrl && audioEl.src !== d.musicUrl) {
-        audioEl.src = d.musicUrl;
-      }
+      currentConfig = { ...currentConfig, ...d };
+      writeCache(CACHE_KEYS.config, currentConfig);
+      applyShopConfigToDOM(currentConfig);
     });
 
-    // ซิงก์หมวดหมู่จาก Firestore
-    db.collection(CATS_COL).orderBy("order", "asc").onSnapshot(snap => {
-      if (!hasFirebaseCategories && snap.empty) {
-        categoriesList = [...DEFAULT_CATEGORIES];
-      } else {
-        hasFirebaseCategories = true;
-        categoriesList = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    // ซิงก์หมวดหมู่จาก Firestore แบบเรียลไทม์
+    db.collection(CATS_COL).orderBy("order", "asc").onSnapshot({ includeMetadataChanges: true }, snap => {
+      if (!hasFirebaseCategories && snap.empty && categoriesList.length) {
+        renderCategories();
+        return;
       }
+      hasFirebaseCategories = true;
+      categoriesList = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      if (!categoriesList.length) {
+        categoriesList = [...DEFAULT_CATEGORIES];
+      }
+      writeCache(CACHE_KEYS.cats, categoriesList);
       renderCategories();
       renderPosts();
     });
 
-    // ซิงก์โพสต์จาก Firestore
-    db.collection(POSTS_COL).onSnapshot(snap => {
-      if (!hasFirebasePosts && snap.empty) {
-        postsList = [...DEFAULT_POSTS];
-      } else {
-        hasFirebasePosts = true;
-        postsList = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        postsList.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    // ซิงก์โพสต์จาก Firestore แบบเรียลไทม์
+    db.collection(POSTS_COL).onSnapshot({ includeMetadataChanges: true }, snap => {
+      if (!hasFirebasePosts && snap.empty && postsList.length) {
+        renderPosts();
+        return;
       }
+      hasFirebasePosts = true;
+      postsList = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      postsList.sort((a, b) => (b.createdAt?.seconds || b.createdAtSec || 0) - (a.createdAt?.seconds || a.createdAtSec || 0));
+      writeCache(CACHE_KEYS.posts, postsList);
       renderPosts();
+    });
+
+    // ซิงก์รีวิวลูกค้า 2 หน้าจาก Firestore แบบเรียลไทม์
+    db.collection(REVIEWS_COL).onSnapshot({ includeMetadataChanges: true }, snap => {
+      if (!hasFirebaseReviews && snap.empty) {
+        renderReviews();
+        return;
+      }
+      hasFirebaseReviews = true;
+      const remoteReviews = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      remoteReviews.sort((a, b) => (b.createdAt?.seconds || b.createdAtSec || 0) - (a.createdAt?.seconds || a.createdAtSec || 0));
+      reviewsList = remoteReviews;
+      writeCache(CACHE_KEYS.reviews, reviewsList);
+      renderReviews();
     });
 
     // สร้างลูกเล่นหิมะคริสต์มาสลอยไปมา
