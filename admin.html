@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Admin - princess eyes x Lovebox k6</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    :root {
+      --xmas-red: #8e1b29;
+      --xmas-crimson: #b8293b;
+      --xmas-green: #1f5c3e;
+      --xmas-border: #e8c9c2;
+      --text-main: #2d1e22;
+      --text-sub: #6b5258;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(165deg, #fff8f5 0%, #f8ecec 52%, #e8f2ed 100%);
+      color: var(--text-main);
+      padding: 20px 14px 64px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--xmas-border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(72, 18, 26, 0.14);
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--xmas-red);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .sub-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--xmas-green);
+      margin: 14px 0 8px;
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      border: 1.5px solid var(--xmas-border);
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--xmas-crimson), var(--xmas-red));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .input-box,
+    .textarea-box,
+    .select-box {
+      width: 100%;
+      border: 1.5px solid var(--xmas-border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .input-box:focus,
+    .textarea-box:focus,
+    .select-box:focus {
+      border-color: var(--xmas-crimson);
+    }
+
+    .textarea-box {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .item-box {
+      border: 1.5px solid var(--xmas-border);
+      background: #fffbfa;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--xmas-crimson), var(--xmas-red));
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(142, 27, 41, 0.24);
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid var(--xmas-green);
+      border-radius: 18px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--xmas-green);
+      background: #ffffff;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-danger-sm {
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #fee2e2;
+      color: #b91c1c;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .post-admin-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1.5px solid var(--xmas-border);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .post-admin-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--xmas-border);
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- หน้าเข้าสู่ระบบแอดมิน -->
+    <div class="card" id="loginCard">
+      <div class="title">Admin Login - princess eyes x Lovebox k6</div>
+
+      <div class="field-group">
+        <label class="field-label">Email</label>
+        <input type="text" id="loginEmail" class="input-box" placeholder="อีเมลผู้ดูแลระบบ" autocomplete="username">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Password / รหัสผ่าน</label>
+        <input type="password" id="loginPass" class="input-box" placeholder="รหัสผ่าน" autocomplete="current-password">
+      </div>
+
+      <button type="button" class="btn-primary" onclick="loginAdmin()">เข้าสู่ระบบหลังบ้าน</button>
+    </div>
+
+    <!-- แผงควบคุมหลังบ้าน -->
+    <div id="adminPanel" class="hidden">
+      <div class="tabs-row">
+        <button type="button" class="tab-btn active" onclick="switchPanel('shop', this)">1. โปรไฟล์ & ช่องทางติดต่อ</button>
+        <button type="button" class="tab-btn" onclick="switchPanel('categories', this)">2. หมวดหมู่</button>
+        <button type="button" class="tab-btn" onclick="switchPanel('posts', this)">3. โพสต์สินค้า</button>
+        <button type="button" class="tab-btn" onclick="switchPanel('adminAcc', this)">4. บัญชีแอดมิน</button>
+      </div>
+
+      <!-- 1. โปรไฟล์ร้าน & ช่องทางติดต่อ (สูงสุด 3 ลิงก์) -->
+      <div class="tab-panel active" id="panel-shop">
+        <div class="card">
+          <div class="title">จัดการโปรไฟล์ร้าน & ช่องทางติดต่อ</div>
+
+          <div class="field-group">
+            <label class="field-label">ชื่อร้าน</label>
+            <input type="text" id="cfgShopName" class="input-box">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">ไบโอร้าน</label>
+            <textarea id="cfgShopBio" class="textarea-box"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">ลิงก์รูปแบนเนอร์</label>
+            <input type="text" id="cfgBannerUrl" class="input-box">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">ลิงก์รูปโปรไฟล์</label>
+            <input type="text" id="cfgProfileUrl" class="input-box">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">ลิงก์เพลง (.mp3)</label>
+            <input type="text" id="cfgMusicUrl" class="input-box">
+          </div>
+
+          <div class="sub-title">ช่องทางการติดต่อ (ได้มากสุด 3 ลิงก์)</div>
+          <div id="contactsEditor"></div>
+          <button type="button" class="btn-secondary" id="addContactBtn" onclick="addContactRow()">+ เพิ่มช่องทางติดต่อ (สูงสุด 3 ลิงก์)</button>
+
+          <button type="button" class="btn-primary" onclick="saveShopConfig()">บันทึกข้อมูลร้าน</button>
+        </div>
+      </div>
+
+      <!-- 2. เพิ่ม / ลบ / แก้ไขหมวดหมู่ -->
+      <div class="tab-panel" id="panel-categories">
+        <div class="card">
+          <div class="title">จัดการหมวดหมู่สินค้า</div>
+
+          <div class="field-group">
+            <label class="field-label">ชื่อหมวดหมู่ใหม่</label>
+            <div class="row-flex">
+              <input type="text" id="newCategoryName" class="input-box" placeholder="เช่น pajamas, cosmetics, clothes">
+              <button type="button" class="btn-primary" style="width:auto; margin-top:0; white-space:nowrap; padding:10px 16px;" onclick="addCategory()">+ เพิ่มหมวดหมู่</button>
+            </div>
+          </div>
+
+          <div id="categoriesAdminList"></div>
+          <button type="button" class="btn-primary" onclick="saveCategoriesOrder()">บันทึกการเรียงลำดับ/แก้ไขหมวดหมู่</button>
+        </div>
+      </div>
+
+      <!-- 3. เพิ่ม / ลบ / แก้ไขโพสต์สินค้า (รูป 1:1 + ราคา + คำอธิบาย) -->
+      <div class="tab-panel" id="panel-posts">
+        <div class="card">
+          <div class="title">เพิ่มโพสต์สินค้าใหม่ (ขนาด 1:1)</div>
+
+          <div class="field-group">
+            <label class="field-label">เลือกหมวดหมู่</label>
+            <select id="postCategorySelect" class="select-box"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">ชื่อโพสต์ / ชื่อสินค้า</label>
+            <input type="text" id="postTitleInput" class="input-box" placeholder="กรอกชื่อสินค้า">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">ราคา (บาท)</label>
+            <input type="text" id="postPriceInput" class="input-box" placeholder="เช่น 199">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">ลิงก์รูปภาพสินค้า (แนะนำรูปสัดส่วน 1:1)</label>
+            <input type="text" id="postImageInput" class="input-box" placeholder="https://...">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">คำอธิบายสินค้า</label>
+            <textarea id="postDescInput" class="textarea-box" placeholder="กรอกรายละเอียดสินค้า ไซซ์ สี หรือเงื่อนไข"></textarea>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="createNewPost()">+ เผยแพร่โพสต์สินค้า</button>
+        </div>
+
+        <div class="card">
+          <div class="title">รายการโพสต์ทั้งหมด</div>
+          <div class="field-group">
+            <label class="field-label">กรองตามหมวดหมู่</label>
+            <select id="filterPostsCategory" class="select-box" onchange="renderAdminPostsList()"></select>
+          </div>
+          <div id="adminPostsList"></div>
+        </div>
+      </div>
+
+      <!-- 4. ข้อมูลบัญชีแอดมิน -->
+      <div class="tab-panel" id="panel-adminAcc">
+        <div class="card">
+          <div class="title">ตั้งค่าบัญชีแอดมิน</div>
+          <div class="field-group">
+            <label class="field-label">Email แอดมิน</label>
+            <input type="email" id="accEmailInput" class="input-box">
+          </div>
+          <div class="field-group">
+            <label class="field-label">รหัสผ่านแอดมินใหม่</label>
+            <input type="text" id="accPassInput" class="input-box" placeholder="เว้นว่างหากไม่เปลี่ยน">
+          </div>
+          <button type="button" class="btn-primary" onclick="saveAdminAccount()">บันทึกบัญชีแอดมิน</button>
+          <button type="button" class="btn-secondary" onclick="logoutAdmin()">ออกจากระบบ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkcPDpXEX4Hopb8d7qJu1UypTKXEC0rqw",
+      authDomain: "butterbear-d2afd.firebaseapp.com",
+      projectId: "butterbear-d2afd",
+      storageBucket: "butterbear-d2afd.firebasestorage.app",
+      messagingSenderId: "721696079994",
+      appId: "1:721696079994:web:e1cf38eb821aae3561bbc3",
+      measurementId: "G-GBTV8DVBR3"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.firestore();
+
+    const SITE_DOC = ["princess_xmas_site", "config"];
+    const ADMIN_DOC = ["princess_xmas_site", "admin"];
+    const CATS_COL = "princess_xmas_categories";
+    const POSTS_COL = "princess_xmas_posts";
+
+    let adminEmail = "dearnutchanan@gmail.com";
+    let adminPass = "0958980718";
+
+    let contactsData = [
+      {
+        label: "โอเพ่นแชท เครื่องสำอางค์",
+        url: "https://line.me/ti/g2/f14rrkz4Rh_qGuWHhwLlDZGP9Biml28xuOxTvQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+      },
+      {
+        label: "โอเพ่นแชท ถุงยาง บุหรี่",
+        url: "https://line.me/ti/g2/LvvXu46TnClgkSntOgppjfEB6h8OgH2P7NGYBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+      }
+    ];
+
+    let categoriesData = [];
+    let postsData = [];
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str).replace(/'/g, "&#39;");
+    }
+
+    // โหลดข้อมูลบัญชีแอดมินจาก Firestore หากมีการอัปเดต
+    db.collection(ADMIN_DOC[0]).doc(ADMIN_DOC[1]).onSnapshot(doc => {
+      if (!doc.exists) return;
+      const d = doc.data();
+      if (d.email) adminEmail = String(d.email).trim().toLowerCase();
+      if (d.password) adminPass = String(d.password).trim();
+    });
+
+    function loginAdmin() {
+      const inputEmail = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const inputPass = document.getElementById("loginPass").value.trim();
+
+      if (inputEmail === adminEmail && inputPass === adminPass) {
+        document.getElementById("loginCard").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        loadShopConfig();
+        listenCategoriesAdmin();
+        listenPostsAdmin();
+        document.getElementById("accEmailInput").value = adminEmail;
+      } else {
+        alert("อีเมลหรือรหัสผ่านไม่ถูกต้องค่ะ");
+      }
+    }
+
+    function logoutAdmin() {
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("loginCard").classList.remove("hidden");
+      document.getElementById("loginPass").value = "";
+    }
+
+    function switchPanel(name, btnEl) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById(`panel-${name}`).classList.add("active");
+    }
+
+    function renderContactsEditor() {
+      const wrap = document.getElementById("contactsEditor");
+      contactsData = contactsData.slice(0, 3);
+
+      wrap.innerHTML = contactsData.map((c, idx) => `
+        <div class="item-box">
+          <div class="row-flex" style="margin-bottom:6px;">
+            <strong style="font-size:12.5px; color:var(--xmas-red); flex:1;">ลิงก์ที่ ${idx + 1}</strong>
+            <button type="button" class="btn-danger-sm" onclick="removeContactRow(${idx})">ลบ</button>
+          </div>
+          <div class="field-group" style="margin-bottom:6px;">
+            <input type="text" class="input-box" value="${escapeAttr(c.label)}" placeholder="ชื่อปุ่มติดต่อ" oninput="contactsData[${idx}].label = this.value">
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <input type="text" class="input-box" value="${escapeAttr(c.url)}" placeholder="https://..." oninput="contactsData[${idx}].url = this.value">
+          </div>
+        </div>
+      `).join("");
+
+      const addBtn = document.getElementById("addContactBtn");
+      addBtn.disabled = contactsData.length >= 3;
+      addBtn.textContent = contactsData.length >= 3
+        ? "ครบจำนวนสูงสุด 3 ลิงก์แล้ว"
+        : `+ เพิ่มช่องทางติดต่อ (${contactsData.length}/3 ลิงก์)`;
+    }
+
+    function addContactRow() {
+      if (contactsData.length >= 3) return;
+      contactsData.push({ label: "", url: "" });
+      renderContactsEditor();
+    }
+
+    function removeContactRow(idx) {
+      contactsData.splice(idx, 1);
+      renderContactsEditor();
+    }
+
+    async function loadShopConfig() {
+      const doc = await db.collection(SITE_DOC[0]).doc(SITE_DOC[1]).get();
+      const d = doc.exists ? doc.data() : {};
+
+      document.getElementById("cfgShopName").value = d.shopName || "princess eyes x Lovebox k6";
+      document.getElementById("cfgShopBio").value = d.shopBio || "เครื่องสำอางค์ เสื้อผ้า ถุงยาง ส่งหอราชมงคลคลองหก เปิด 12.00-02.00 ค่ะ";
+      document.getElementById("cfgBannerUrl").value = d.bannerUrl || "https://files.catbox.moe/fuxu28.jpeg";
+      document.getElementById("cfgProfileUrl").value = d.profileUrl || "https://files.catbox.moe/ts4oeg.jpeg";
+      document.getElementById("cfgMusicUrl").value = d.musicUrl || "https://file.garden/asG8Gt-rqWIpi3II/Sexski%20-%20%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87%20(%E0%B8%A5%E0%B8%B9%E0%B8%9B%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%B2)%20%5BLyric%20Video%5D%202.mp3";
+
+      if (Array.isArray(d.contacts) && d.contacts.length > 0) {
+        contactsData = d.contacts.slice(0, 3).map(c => ({ label: c.label || "", url: c.url || "" }));
+      }
+      renderContactsEditor();
+    }
+
+    async function saveShopConfig() {
+      const cleanContacts = contactsData
+        .slice(0, 3)
+        .map(c => ({ label: String(c.label || "").trim(), url: String(c.url || "").trim() }))
+        .filter(c => c.label && c.url);
+
+      const payload = {
+        shopName: document.getElementById("cfgShopName").value.trim() || "princess eyes x Lovebox k6",
+        shopBio: document.getElementById("cfgShopBio").value,
+        bannerUrl: document.getElementById("cfgBannerUrl").value.trim(),
+        profileUrl: document.getElementById("cfgProfileUrl").value.trim(),
+        musicUrl: document.getElementById("cfgMusicUrl").value.trim(),
+        contacts: cleanContacts,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      await db.collection(SITE_DOC[0]).doc(SITE_DOC[1]).set(payload, { merge: true });
+      alert("บันทึกข้อมูลร้านเรียบร้อยแล้วค่ะ");
+    }
+
+    // หมวดหมู่
+    function listenCategoriesAdmin() {
+      db.collection(CATS_COL).orderBy("order", "asc").onSnapshot(async snap => {
+        if (snap.empty) {
+          await db.collection(CATS_COL).doc("pajamas").set({
+            name: "pajamas",
+            order: 0
+          });
+          return;
+        }
+        categoriesData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderCategoriesAdminList();
+        syncCategorySelects();
+      });
+    }
+
+    function renderCategoriesAdminList() {
+      const box = document.getElementById("categoriesAdminList");
+      box.innerHTML = categoriesData.map((cat, idx) => `
+        <div class="item-box row-flex">
+          <input type="text" class="input-box" value="${escapeAttr(cat.name)}" oninput="categoriesData[${idx}].name = this.value">
+          <button type="button" class="btn-danger-sm" onclick="deleteCategory('${escapeAttr(cat.id)}')">ลบ</button>
+        </div>
+      `).join("");
+    }
+
+    function syncCategorySelects() {
+      const createSel = document.getElementById("postCategorySelect");
+      const filterSel = document.getElementById("filterPostsCategory");
+      const currentFilter = filterSel.value;
+
+      const optionsHTML = categoriesData.map(c =>
+        `<option value="${escapeAttr(c.id)}">${escapeHTML(c.name)}</option>`
+      ).join("");
+
+      createSel.innerHTML = optionsHTML;
+      filterSel.innerHTML = `<option value="ALL">ทุกหมวดหมู่</option>` + optionsHTML;
+      if (currentFilter) {
+        filterSel.value = currentFilter;
+      }
+    }
+
+    async function addCategory() {
+      const nameInput = document.getElementById("newCategoryName");
+      const name = nameInput.value.trim();
+      if (!name) return alert("กรุณากรอกชื่อหมวดหมู่ก่อนค่ะ");
+
+      const docId = `cat_${Date.now()}`;
+      await db.collection(CATS_COL).doc(docId).set({
+        name,
+        order: categoriesData.length
+      });
+      nameInput.value = "";
+      alert("เพิ่มหมวดหมู่เรียบร้อยแล้วค่ะ");
+    }
+
+    async function saveCategoriesOrder() {
+      const batch = db.batch();
+      categoriesData.forEach((cat, idx) => {
+        const ref = db.collection(CATS_COL).doc(cat.id);
+        batch.update(ref, {
+          name: String(cat.name || "").trim() || "หมวดหมู่",
+          order: idx
+        });
+      });
+      await batch.commit();
+      alert("บันทึกหมวดหมู่เรียบร้อยแล้วค่ะ");
+    }
+
+    async function deleteCategory(catId) {
+      if (categoriesData.length <= 1) {
+        return alert("ต้องมีหมวดหมู่เหลืออยู่อย่างน้อย 1 หมวดหมู่ค่ะ");
+      }
+      if (!confirm("ต้องการลบหมวดหมู่นี้ใช่ไหมคะ?")) return;
+      await db.collection(CATS_COL).doc(catId).delete();
+    }
+
+    // โพสต์สินค้า
+    function listenPostsAdmin() {
+      db.collection(POSTS_COL).onSnapshot(snap => {
+        postsData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        postsData.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderAdminPostsList();
+      });
+    }
+
+    async function createNewPost() {
+      const categoryId = document.getElementById("postCategorySelect").value;
+      const title = document.getElementById("postTitleInput").value.trim();
+      const price = document.getElementById("postPriceInput").value.trim();
+      const imageUrl = document.getElementById("postImageInput").value.trim();
+      const description = document.getElementById("postDescInput").value.trim();
+
+      if (!categoryId) return alert("กรุณาเลือกหมวดหมู่ค่ะ");
+      if (!title || !imageUrl) return alert("กรุณากรอกชื่อสินค้าและลิงก์รูปภาพค่ะ");
+
+      await db.collection(POSTS_COL).add({
+        categoryId,
+        title,
+        price,
+        imageUrl,
+        description,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      document.getElementById("postTitleInput").value = "";
+      document.getElementById("postPriceInput").value = "";
+      document.getElementById("postImageInput").value = "";
+      document.getElementById("postDescInput").value = "";
+      alert("เผยแพร่โพสต์เรียบร้อยแล้วค่ะ");
+    }
+
+    function getCategoryNameById(catId) {
+      const found = categoriesData.find(c => c.id === catId);
+      return found ? found.name : catId;
+    }
+
+    function renderAdminPostsList() {
+      const box = document.getElementById("adminPostsList");
+      const filterVal = document.getElementById("filterPostsCategory").value || "ALL";
+      const rows = filterVal === "ALL"
+        ? postsData
+        : postsData.filter(p => p.categoryId === filterVal);
+
+      if (!rows.length) {
+        box.innerHTML = `<p style="text-align:center; font-size:13px; color:var(--text-sub); padding:16px;">ยังไม่มีโพสต์สินค้าค่ะ</p>`;
+        return;
+      }
+
+      box.innerHTML = rows.map(p => `
+        <div class="post-admin-card">
+          <img class="post-admin-thumb" src="${escapeAttr(p.imageUrl)}" alt="${escapeAttr(p.title)}">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:14px; font-weight:700;">${escapeHTML(p.title)}</div>
+            <div style="font-size:12px; color:var(--xmas-green); font-weight:600;">หมวด: ${escapeHTML(getCategoryNameById(p.categoryId))} | ราคา: ฿${escapeHTML(p.price || "-")}</div>
+            <div style="font-size:12px; color:var(--text-sub); margin-top:3px; white-space:pre-line;">${escapeHTML(p.description || "")}</div>
+          </div>
+          <button type="button" class="btn-danger-sm" onclick="deletePost('${escapeAttr(p.id)}')">ลบ</button>
+        </div>
+      `).join("");
+    }
+
+    async function deletePost(postId) {
+      if (!confirm("ต้องการลบโพสต์นี้ใช่ไหมคะ?")) return;
+      await db.collection(POSTS_COL).doc(postId).delete();
+    }
+
+    async function saveAdminAccount() {
+      const nextEmail = document.getElementById("accEmailInput").value.trim().toLowerCase();
+      const nextPass = document.getElementById("accPassInput").value.trim();
+
+      if (!nextEmail) return alert("กรุณากรอกอีเมลแอดมินค่ะ");
+
+      const payload = { email: nextEmail };
+      if (nextPass) {
+        payload.password = nextPass;
+      }
+
+      await db.collection(ADMIN_DOC[0]).doc(ADMIN_DOC[1]).set(payload, { merge: true });
+      adminEmail = nextEmail;
+      if (nextPass) adminPass = nextPass;
+      document.getElementById("accPassInput").value = "";
+      alert("อัปเดตบัญชีแอดมินเรียบร้อยแล้วค่ะ");
+    }
+  </script>
+</body>
+</html>
