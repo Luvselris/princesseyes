@@ -133,11 +133,41 @@
       z-index: 2;
     }
 
-    /* แถบควบคุมเสียงเพลงมุมขวาบน */
-    .top-audio-bar {
+    /* แถบด้านบน: สลับหน้าหลัก / หน้าเครดิต + ปุ่มเพลง */
+    .top-bar {
       display: flex;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
+    }
+
+    .main-page-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--xmas-border);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(142, 27, 41, 0.08);
+    }
+
+    .main-page-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .main-page-btn.active {
+      background: linear-gradient(135deg, var(--xmas-crimson), var(--xmas-red));
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(142, 27, 41, 0.22);
     }
 
     .music-pill {
@@ -145,19 +175,20 @@
       border: 1.5px solid var(--xmas-border);
       color: var(--xmas-red);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 12px;
+      padding: 6px 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(142, 27, 41, 0.1);
       transition: transform 0.15s ease;
+      white-space: nowrap;
     }
 
     .music-pill:active {
       transform: scale(0.96);
     }
 
-    /* การ์ดหลักหน้าเดียว */
+    /* การ์ดหลักของแต่ละหน้า */
     .main-card {
       background: rgba(255, 255, 255, 0.95);
       border: 2px solid var(--xmas-border);
@@ -165,6 +196,20 @@
       padding: 16px 16px 24px;
       box-shadow: var(--card-shadow);
       backdrop-filter: blur(10px);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeView 0.18s ease;
+    }
+
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* 0. แบนเนอร์ */
@@ -397,7 +442,6 @@
     }
 
     .empty-posts-box {
-      grid-column: 1 / -1;
       text-align: center;
       padding: 28px 14px;
       font-size: 13px;
@@ -407,28 +451,40 @@
       border-radius: 18px;
     }
 
-    /* ส่วนเครดิต / รีวิวลูกค้า 2 หน้า */
-    .credit-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .posts-grid .empty-posts-box {
+      grid-column: 1 / -1;
+    }
+
+    /* อีกหน้า: หน้าเครดิตรีวิวลูกค้า (2 หน้า) */
+    .credit-top-banner {
+      background: linear-gradient(135deg, #fff5f6, #eef8f2);
+      border: 1.5px solid var(--xmas-border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .credit-page-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--xmas-red);
+      text-align: center;
       margin-bottom: 10px;
-      flex-wrap: wrap;
     }
 
     .credit-page-switch {
-      display: flex;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
 
     .credit-page-btn {
       border: 1.5px solid var(--xmas-border);
       background: #ffffff;
       color: var(--text-main);
-      border-radius: 999px;
-      padding: 5px 13px;
-      font-size: 12px;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -446,7 +502,7 @@
       border: 1.5px solid var(--xmas-border);
       border-radius: 18px;
       padding: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .review-input,
@@ -468,7 +524,7 @@
     }
 
     .review-textarea {
-      min-height: 64px;
+      min-height: 68px;
       resize: vertical;
     }
 
@@ -476,8 +532,8 @@
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 9px 12px;
-      font-size: 13px;
+      padding: 10px 12px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #ffffff;
       background: linear-gradient(135deg, var(--xmas-crimson), var(--xmas-red));
@@ -491,7 +547,7 @@
     .reviews-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .review-card {
@@ -499,7 +555,7 @@
       border: 1.5px solid #edd5d0;
       border-left: 4px solid var(--xmas-crimson);
       border-radius: 15px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       box-shadow: 0 3px 10px rgba(72, 18, 26, 0.04);
     }
 
@@ -593,7 +649,6 @@
       flex-shrink: 0;
     }
 
-    /* แสดงภาพขนาดจริงไม่ตัดขอบ */
     .actual-image-frame {
       width: 100%;
       border-radius: 18px;
@@ -646,54 +701,62 @@
   <div class="xmas-ornament gold"></div>
 
   <div class="page-wrap">
-    <div class="top-audio-bar">
+    <!-- แถบสลับหน้าระหว่าง "หน้าร้าน" กับ "หน้าเครดิตรีวิว" -->
+    <div class="top-bar">
+      <div class="main-page-tabs">
+        <button type="button" class="main-page-btn active" id="tabBtnStore" onclick="switchTopView('store')">หน้าร้าน</button>
+        <button type="button" class="main-page-btn" id="tabBtnCredits" onclick="switchTopView('credits')">เครดิตรีวิว</button>
+      </div>
       <button type="button" class="music-pill" id="musicToggleBtn" onclick="toggleMusic(event)">
         Music : Tap to Play
       </button>
     </div>
 
-    <div class="main-card">
-      <!-- 0. แบนเนอร์ -->
-      <div class="banner-box">
-        <img id="shopBanner" src="https://files.catbox.moe/fuxu28.jpeg" alt="Banner">
-      </div>
-
-      <!-- 1. โปรไฟล์ + ชื่อร้าน -->
-      <div class="profile-header">
-        <div class="avatar-ring">
-          <img id="shopProfile" src="https://files.catbox.moe/ts4oeg.jpeg" alt="Profile">
+    <!-- หน้า 1: หน้าร้านหลัก -->
+    <div class="view-section active" id="view-store">
+      <div class="main-card">
+        <!-- 0. แบนเนอร์ -->
+        <div class="banner-box">
+          <img id="shopBanner" src="https://files.catbox.moe/fuxu28.jpeg" alt="Banner">
         </div>
-        <h1 class="shop-title" id="shopName">princess eyes x Lovebox k6</h1>
-      </div>
 
-      <!-- 2. ไบโอ -->
-      <div class="bio-box" id="shopBio">เครื่องสำอางค์ เสื้อผ้า ถุงยาง ส่งหอราชมงคลคลองหก เปิด 12.00-02.00 ค่ะ</div>
-
-      <!-- 3. ช่องทางการติดต่อ (สูงสุด 3 ลิงก์) -->
-      <div class="contact-section">
-        <div class="section-label">
-          <span class="section-label-title">ช่องทางการติดต่อ</span>
+        <!-- 1. โปรไฟล์ + ชื่อร้าน -->
+        <div class="profile-header">
+          <div class="avatar-ring">
+            <img id="shopProfile" src="https://files.catbox.moe/ts4oeg.jpeg" alt="Profile">
+          </div>
+          <h1 class="shop-title" id="shopName">princess eyes x Lovebox k6</h1>
         </div>
-        <div class="contact-list" id="contactLinksList"></div>
-      </div>
 
-      <hr class="divider-line">
+        <!-- 2. ไบโอ -->
+        <div class="bio-box" id="shopBio">เครื่องสำอางค์ เสื้อผ้า ถุงยาง ส่งหอราชมงคลคลองหก เปิด 12.00-02.00 ค่ะ</div>
 
-      <!-- 4. หมวดหมู่ให้กดเลือก & โพสต์ขนาด 1:1 -->
-      <div>
-        <div class="section-label">
-          <span class="section-label-title">หมวดหมู่สินค้า</span>
+        <!-- 3. ช่องทางการติดต่อ (สูงสุด 3 ลิงก์) -->
+        <div class="contact-section">
+          <div class="section-label">
+            <span class="section-label-title">ช่องทางการติดต่อ</span>
+          </div>
+          <div class="contact-list" id="contactLinksList"></div>
         </div>
-        <div class="category-bar" id="categoryBar"></div>
-        <div class="posts-grid" id="postsGrid"></div>
+
+        <hr class="divider-line">
+
+        <!-- 4. หมวดหมู่ให้กดเลือก & โพสต์ขนาด 1:1 -->
+        <div>
+          <div class="section-label">
+            <span class="section-label-title">หมวดหมู่สินค้า</span>
+          </div>
+          <div class="category-bar" id="categoryBar"></div>
+          <div class="posts-grid" id="postsGrid"></div>
+        </div>
       </div>
+    </div>
 
-      <hr class="divider-line">
-
-      <!-- 5. หน้าเครดิต / รีวิวลูกค้า (2 หน้า) -->
-      <div>
-        <div class="credit-header-row">
-          <span class="section-label-title" style="font-size:13px; font-weight:700; color:var(--xmas-green);">เครดิตรีวิวลูกค้า</span>
+    <!-- หน้า 2: หน้าเครดิตรีวิวลูกค้า (แยกต่างหาก แบ่งเป็น 2 หน้า) -->
+    <div class="view-section" id="view-credits">
+      <div class="main-card">
+        <div class="credit-top-banner">
+          <div class="credit-page-heading">เครดิตรีวิวลูกค้า</div>
           <div class="credit-page-switch">
             <button type="button" class="credit-page-btn active" id="creditPageBtn1" onclick="switchCreditPage(1)">หน้า 1</button>
             <button type="button" class="credit-page-btn" id="creditPageBtn2" onclick="switchCreditPage(2)">หน้า 2</button>
@@ -772,7 +835,7 @@
           url: "https://line.me/ti/g2/LvvXu46TnClgkSntOgppjfEB6h8OgH2P7NGYBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
         },
         {
-          label: "เติมเกม",
+          label: "Facebook",
           url: "https://www.facebook.com/profile.php?id=100070216034252"
         }
       ]
@@ -879,6 +942,15 @@
     document.addEventListener("pointerdown", playMusicImmediate, { passive: true });
     document.addEventListener("touchstart", playMusicImmediate, { passive: true });
     document.addEventListener("click", playMusicImmediate, { passive: true });
+
+    function switchTopView(viewName) {
+      const isCredits = viewName === "credits";
+      document.getElementById("view-store").classList.toggle("active", !isCredits);
+      document.getElementById("view-credits").classList.toggle("active", isCredits);
+      document.getElementById("tabBtnStore").classList.toggle("active", !isCredits);
+      document.getElementById("tabBtnCredits").classList.toggle("active", isCredits);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     function escapeHTML(str) {
       return String(str || "")
@@ -1043,7 +1115,6 @@
         createdAtSec: nowSec
       };
 
-      // แสดงผลทันทีบนหน้าจอและแคช
       reviewsList = [newRev, ...reviewsList];
       writeCache(CACHE_KEYS.reviews, reviewsList);
       renderReviews();
