@@ -349,22 +349,14 @@
         </div>
       </div>
 
-      <!-- 4. จัดการรีวิวลูกค้า 2 หน้า -->
+      <!-- 4. จัดการรีวิวลูกค้า -->
       <div class="tab-panel" id="panel-reviews">
         <div class="card">
-          <div class="title">จัดการรีวิวเครดิต (2 หน้า)</div>
+          <div class="title">จัดการรีวิวเครดิต</div>
 
           <div class="field-group">
             <label class="field-label">ชื่อผู้รีวิว</label>
             <input type="text" id="adminReviewAuthor" class="input-box" placeholder="ชื่อลูกค้า">
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">เลือกหน้าที่จะแสดง</label>
-            <select id="adminReviewPage" class="select-box">
-              <option value="1">หน้า 1</option>
-              <option value="2">หน้า 2</option>
-            </select>
           </div>
 
           <div class="field-group">
@@ -716,7 +708,7 @@
       await db.collection(POSTS_COL).doc(postId).delete();
     }
 
-    // จัดการรีวิวลูกค้า 2 หน้า
+    // จัดการรีวิวลูกค้า
     function listenReviewsAdmin() {
       db.collection(REVIEWS_COL).onSnapshot(snap => {
         reviewsData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
@@ -727,7 +719,6 @@
 
     async function adminAddReview() {
       const author = document.getElementById("adminReviewAuthor").value.trim() || "ลูกค้า";
-      const page = Number(document.getElementById("adminReviewPage").value) === 2 ? 2 : 1;
       const comment = document.getElementById("adminReviewComment").value.trim();
 
       if (!comment) return alert("กรุณากรอกข้อความรีวิวก่อนค่ะ");
@@ -735,7 +726,6 @@
       const nowSec = Math.floor(Date.now() / 1000);
       await db.collection(REVIEWS_COL).add({
         author,
-        page,
         comment,
         createdAtSec: nowSec,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -757,7 +747,6 @@
         <div class="item-box" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
           <div>
             <strong style="font-size:13.5px; color:var(--xmas-red);">${escapeHTML(r.author || "ลูกค้า")}</strong>
-            <span style="font-size:11px; color:var(--xmas-green); font-weight:700; margin-left:6px;">[หน้า ${Number(r.page) === 2 ? 2 : 1}]</span>
             <div style="font-size:12.5px; color:var(--text-main); margin-top:4px; white-space:pre-line;">${escapeHTML(r.comment || "")}</div>
           </div>
           <button type="button" class="btn-danger-sm" onclick="deleteReview('${escapeAttr(r.id)}')">ลบ</button>
