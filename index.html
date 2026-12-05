@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+  <title id="pageTitle">princess eyes x Lovebox k6</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    :root {
+      --xmas-red: #8e1b29;
+      --xmas-crimson: #b8293b;
+      --xmas-green: #1f5c3e;
+      --xmas-pine: #143d29;
+      --xmas-cream: #fffaf5;
+      --xmas-gold: #d9a74a;
+      --xmas-border: #e8c9c2;
+      --text-main: #2d1e22;
+      --text-sub: #6b5258;
+      --card-shadow: 0 12px 30px rgba(72, 18, 26, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Kanit', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(184, 41, 59, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(31, 92, 62, 0.18) 0%, transparent 45%),
+        linear-gradient(165deg, #fff8f5 0%, #f8ecec 52%, #e8f2ed 100%);
+      color: var(--text-main);
+      padding: 18px 14px 70px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ลูกเล่นวันคริสต์มาสลอยไปมา */
+    .xmas-floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .xmas-flake {
+      position: absolute;
+      top: -40px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 2px 6px rgba(142, 27, 41, 0.12);
+      animation: snowDrift linear infinite;
+    }
+
+    .xmas-ornament {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      width: 14px;
+      height: 14px;
+      transform: rotate(45deg);
+      border-radius: 3px;
+      opacity: 0.45;
+      animation: ornamentFloat 6s ease-in-out infinite;
+    }
+
+    .xmas-ornament.red {
+      background: var(--xmas-crimson);
+      top: 14%;
+      left: 6%;
+    }
+
+    .xmas-ornament.green {
+      background: var(--xmas-green);
+      top: 38%;
+      right: 6%;
+      animation-delay: 1.5s;
+    }
+
+    .xmas-ornament.gold {
+      background: var(--xmas-gold);
+      bottom: 22%;
+      left: 7%;
+      animation-delay: 3s;
+    }
+
+    @keyframes snowDrift {
+      0% {
+        transform: translateY(-20px) translateX(0);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(52vh) translateX(18px);
+      }
+      88% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(108vh) translateX(-14px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes ornamentFloat {
+      0%, 100% { transform: translateY(0) rotate(45deg); }
+      50% { transform: translateY(-10px) rotate(60deg); }
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 450px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* แถบควบคุมเสียงเพลงมุมขวาบน */
+    .top-audio-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .music-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--xmas-border);
+      color: var(--xmas-red);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(142, 27, 41, 0.1);
+      transition: transform 0.15s ease;
+    }
+
+    .music-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* การ์ดหลักหน้าเดียว */
+    .main-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--xmas-border);
+      border-radius: 28px;
+      padding: 16px 16px 24px;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    /* 0. แบนเนอร์ */
+    .banner-box {
+      width: 100%;
+      height: 152px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #f5e6e8;
+      border: 1.5px solid var(--xmas-border);
+    }
+
+    .banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 1. โปรไฟล์ + ชื่อร้าน */
+    .profile-header {
+      text-align: center;
+      margin-top: -46px;
+      padding: 0 8px;
+    }
+
+    .avatar-ring {
+      width: 94px;
+      height: 94px;
+      margin: 0 auto;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--xmas-crimson), var(--xmas-gold), var(--xmas-green));
+      box-shadow: 0 8px 20px rgba(142, 27, 41, 0.24);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      display: block;
+      background: #ffffff;
+    }
+
+    .shop-title {
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--xmas-red);
+      letter-spacing: 0.2px;
+    }
+
+    /* 2. ไบโอ */
+    .bio-box {
+      margin-top: 8px;
+      background: linear-gradient(135deg, #fff9f7, #f4faf6);
+      border: 1.5px solid #edd5d0;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    /* 3. ช่องทางการติดต่อ (สูงสุด 3 ลิงก์) */
+    .contact-section {
+      margin-top: 16px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--xmas-green);
+      margin-bottom: 8px;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--xmas-crimson);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1.5px solid var(--xmas-border);
+      border-radius: 16px;
+      padding: 11px 15px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(142, 27, 41, 0.05);
+      transition: all 0.16s ease;
+    }
+
+    .contact-link-btn:hover {
+      border-color: var(--xmas-crimson);
+      background: #fffafa;
+    }
+
+    .contact-link-btn:active {
+      transform: scale(0.98);
+    }
+
+    .contact-arrow {
+      color: var(--xmas-green);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .divider-line {
+      border: none;
+      border-top: 1.5px dashed var(--xmas-border);
+      margin: 18px 0;
+    }
+
+    /* 4. หมวดหมู่ให้กดเลือก */
+    .category-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .category-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      flex-shrink: 0;
+      border: 1.5px solid var(--xmas-border);
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--xmas-crimson), var(--xmas-red));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 5px 14px rgba(142, 27, 41, 0.25);
+    }
+
+    /* โพสต์สินค้าขนาด 1:1 */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .post-card {
+      background: #ffffff;
+      border: 1.5px solid var(--xmas-border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(45, 30, 34, 0.06);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .post-card:hover {
+      border-color: var(--xmas-green);
+    }
+
+    .post-card:active {
+      transform: scale(0.97);
+    }
+
+    .post-square-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: #faf3f3;
+    }
+
+    .post-card-meta {
+      padding: 9px 10px 11px;
+    }
+
+    .post-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .post-card-price {
+      margin-top: 3px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--xmas-red);
+    }
+
+    .empty-posts-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 14px;
+      font-size: 13px;
+      color: var(--text-sub);
+      background: #fffbfa;
+      border: 1.5px dashed var(--xmas-border);
+      border-radius: 18px;
+    }
+
+    /* โมดอลดูรายละเอียดโพสต์แบบเต็มขนาดรูปจริง */
+    .detail-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 12, 15, 0.65);
+      backdrop-filter: blur(5px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .detail-modal.open {
+      display: flex;
+    }
+
+    .detail-modal-box {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 2px solid var(--xmas-border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .detail-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .detail-modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--xmas-red);
+    }
+
+    .close-modal-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--xmas-border);
+      background: #fff8f8;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* แสดงภาพขนาดจริงไม่ตัดขอบ */
+    .actual-image-frame {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--xmas-border);
+      background: #faf6f6;
+      margin-bottom: 12px;
+    }
+
+    .actual-image-frame img {
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      display: block;
+    }
+
+    .detail-price-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #fff2f4, #eef7f2);
+      border: 1.5px solid var(--xmas-border);
+      color: var(--xmas-red);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .detail-desc-box {
+      background: #fffbfa;
+      border: 1.5px solid #f0dede;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- เพลงเล่นเมื่อแตะหน้าเว็บครั้งแรก -->
+  <audio id="bgMusic" loop preload="auto" src="https://file.garden/asG8Gt-rqWIpi3II/Sexski%20-%20%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87%20(%E0%B8%A5%E0%B8%B9%E0%B8%9B%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%B2)%20%5BLyric%20Video%5D%202.mp3"></audio>
+
+  <!-- ลูกเล่นคริสต์มาสลอยไปมา -->
+  <div class="xmas-floating-layer" id="snowLayer"></div>
+  <div class="xmas-ornament red"></div>
+  <div class="xmas-ornament green"></div>
+  <div class="xmas-ornament gold"></div>
+
+  <div class="page-wrap">
+    <div class="top-audio-bar">
+      <button type="button" class="music-pill" id="musicToggleBtn" onclick="toggleMusic(event)">
+        Music : Tap to Play
+      </button>
+    </div>
+
+    <div class="main-card">
+      <!-- 0. แบนเนอร์ -->
+      <div class="banner-box">
+        <img id="shopBanner" src="https://files.catbox.moe/fuxu28.jpeg" alt="Banner">
+      </div>
+
+      <!-- 1. โปรไฟล์ + ชื่อร้าน -->
+      <div class="profile-header">
+        <div class="avatar-ring">
+          <img id="shopProfile" src="https://files.catbox.moe/ts4oeg.jpeg" alt="Profile">
+        </div>
+        <h1 class="shop-title" id="shopName">princess eyes x Lovebox k6</h1>
+      </div>
+
+      <!-- 2. ไบโอ -->
+      <div class="bio-box" id="shopBio">เครื่องสำอางค์ เสื้อผ้า ถุงยาง ส่งหอราชมงคลคลองหก เปิด 12.00-02.00 ค่ะ</div>
+
+      <!-- 3. ช่องทางการติดต่อ (สูงสุด 3 ลิงก์) -->
+      <div class="contact-section">
+        <div class="section-label">ช่องทางการติดต่อ</div>
+        <div class="contact-list" id="contactLinksList"></div>
+      </div>
+
+      <hr class="divider-line">
+
+      <!-- 4. หมวดหมู่ให้กดเลือก & โพสต์ขนาด 1:1 -->
+      <div>
+        <div class="section-label">หมวดหมู่สินค้า</div>
+        <div class="category-bar" id="categoryBar"></div>
+        <div class="posts-grid" id="postsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- โมดอลดูรายละเอียดโพสต์ (แสดงขนาดภาพจริง + ราคา + คำอธิบาย) -->
+  <div class="detail-modal" id="postDetailModal" onclick="closePostModalOnBackdrop(event)">
+    <div class="detail-modal-box">
+      <div class="detail-modal-top">
+        <h2 class="detail-modal-title" id="modalPostTitle">รายละเอียดสินค้า</h2>
+        <button type="button" class="close-modal-btn" onclick="closePostModal()">✕</button>
+      </div>
+
+      <div class="actual-image-frame">
+        <img id="modalPostImage" src="" alt="Product image">
+      </div>
+
+      <div class="detail-price-tag" id="modalPostPrice">฿0</div>
+      <div class="detail-desc-box" id="modalPostDesc"></div>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkcPDpXEX4Hopb8d7qJu1UypTKXEC0rqw",
+      authDomain: "butterbear-d2afd.firebaseapp.com",
+      projectId: "butterbear-d2afd",
+      storageBucket: "butterbear-d2afd.firebasestorage.app",
+      messagingSenderId: "721696079994",
+      appId: "1:721696079994:web:e1cf38eb821aae3561bbc3",
+      measurementId: "G-GBTV8DVBR3"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.firestore();
+
+    const SITE_DOC = ["princess_xmas_site", "config"];
+    const CATS_COL = "princess_xmas_categories";
+    const POSTS_COL = "princess_xmas_posts";
+
+    const DEFAULT_CONFIG = {
+      shopName: "princess eyes x Lovebox k6",
+      shopBio: "เครื่องสำอางค์ เสื้อผ้า ถุงยาง ส่งหอราชมงคลคลองหก เปิด 12.00-02.00 ค่ะ",
+      bannerUrl: "https://files.catbox.moe/fuxu28.jpeg",
+      profileUrl: "https://files.catbox.moe/ts4oeg.jpeg",
+      musicUrl: "https://file.garden/asG8Gt-rqWIpi3II/Sexski%20-%20%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87%20(%E0%B8%A5%E0%B8%B9%E0%B8%9B%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%B2)%20%5BLyric%20Video%5D%202.mp3",
+      contacts: [
+        {
+          label: "โอเพ่นแชท เครื่องสำอางค์",
+          url: "https://line.me/ti/g2/f14rrkz4Rh_qGuWHhwLlDZGP9Biml28xuOxTvQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+        },
+        {
+          label: "โอเพ่นแชท ถุงยาง บุหรี่",
+          url: "https://line.me/ti/g2/LvvXu46TnClgkSntOgppjfEB6h8OgH2P7NGYBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+        }
+      ]
+    };
+
+    const DEFAULT_CATEGORIES = [
+      { id: "pajamas", name: "pajamas", order: 0 }
+    ];
+
+    const DEFAULT_POSTS = [
+      {
+        id: "sample_pajamas_1",
+        categoryId: "pajamas",
+        title: "pajamas set",
+        price: "199",
+        imageUrl: "https://files.catbox.moe/ts4oeg.jpeg",
+        description: "ชุดนอนผ้าใส่สบาย ระบายอากาศดี ส่งหอราชมงคลคลองหก เปิด 12.00-02.00 ค่ะ"
+      }
+    ];
+
+    let categoriesList = [...DEFAULT_CATEGORIES];
+    let postsList = [...DEFAULT_POSTS];
+    let selectedCategoryId = "pajamas";
+    let hasFirebaseCategories = false;
+    let hasFirebasePosts = false;
+
+    const audioEl = document.getElementById("bgMusic");
+    const musicBtnEl = document.getElementById("musicToggleBtn");
+
+    function updateMusicLabel() {
+      musicBtnEl.textContent = audioEl.paused ? "Music : Tap to Play" : "Music : Playing";
+    }
+
+    function playMusicImmediate() {
+      if (audioEl.paused) {
+        audioEl.play().then(updateMusicLabel).catch(() => {});
+      }
+    }
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (audioEl.paused) {
+        audioEl.play().then(updateMusicLabel).catch(() => {});
+      } else {
+        audioEl.pause();
+        updateMusicLabel();
+      }
+    }
+
+    // แตะตรงไหนบนหน้าเว็บแล้วเล่นเพลงทันที
+    document.addEventListener("pointerdown", playMusicImmediate, { passive: true });
+    document.addEventListener("touchstart", playMusicImmediate, { passive: true });
+    document.addEventListener("click", playMusicImmediate, { passive: true });
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str).replace(/'/g, "&#39;");
+    }
+
+    function renderContacts(contacts) {
+      const listEl = document.getElementById("contactLinksList");
+      const validLinks = (Array.isArray(contacts) ? contacts : [])
+        .filter(c => c && c.label && c.url)
+        .slice(0, 3);
+
+      listEl.innerHTML = validLinks.map(item => `
+        <a class="contact-link-btn" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">
+          <span>${escapeHTML(item.label)}</span>
+          <span class="contact-arrow">→</span>
+        </a>
+      `).join("");
+    }
+
+    function renderCategories() {
+      const barEl = document.getElementById("categoryBar");
+      if (!categoriesList.length) {
+        barEl.innerHTML = "";
+        return;
+      }
+
+      if (!categoriesList.some(c => c.id === selectedCategoryId)) {
+        selectedCategoryId = categoriesList[0].id;
+      }
+
+      barEl.innerHTML = categoriesList.map(cat => {
+        const activeClass = cat.id === selectedCategoryId ? "active" : "";
+        return `
+          <button type="button" class="cat-btn ${activeClass}" onclick="selectCategory('${escapeAttr(cat.id)}')">
+            ${escapeHTML(cat.name)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(catId) {
+      selectedCategoryId = catId;
+      renderCategories();
+      renderPosts();
+    }
+
+    function formatPrice(val) {
+      const raw = String(val || "").trim();
+      if (!raw) return "";
+      return raw.startsWith("฿") ? raw : `฿${raw}`;
+    }
+
+    function renderPosts() {
+      const gridEl = document.getElementById("postsGrid");
+      const filtered = postsList.filter(p => p.categoryId === selectedCategoryId);
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="empty-posts-box">ยังไม่มีโพสต์ในหมวดหมู่นี้ค่ะ</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((post, idx) => `
+        <div class="post-card" onclick="openPostDetail('${escapeAttr(post.id || String(idx))}')">
+          <img class="post-square-thumb" src="${escapeAttr(post.imageUrl)}" alt="${escapeAttr(post.title)}">
+          <div class="post-card-meta">
+            <div class="post-card-title">${escapeHTML(post.title || "สินค้า")}</div>
+            <div class="post-card-price">${escapeHTML(formatPrice(post.price))}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openPostDetail(postId) {
+      const post = postsList.find(p => String(p.id) === String(postId));
+      if (!post) return;
+
+      document.getElementById("modalPostTitle").textContent = post.title || "รายละเอียดสินค้า";
+      document.getElementById("modalPostImage").src = post.imageUrl || "";
+      document.getElementById("modalPostPrice").textContent = formatPrice(post.price) || "-";
+      document.getElementById("modalPostDesc").textContent = post.description || "";
+      document.getElementById("postDetailModal").classList.add("open");
+    }
+
+    function closePostModal() {
+      document.getElementById("postDetailModal").classList.remove("open");
+    }
+
+    function closePostModalOnBackdrop(e) {
+      if (e.target.id === "postDetailModal") {
+        closePostModal();
+      }
+    }
+
+    // แสดงข้อมูลเริ่มต้นทันทีก่อน
+    document.getElementById("shopName").textContent = DEFAULT_CONFIG.shopName;
+    document.getElementById("pageTitle").textContent = DEFAULT_CONFIG.shopName;
+    document.getElementById("shopBio").textContent = DEFAULT_CONFIG.shopBio;
+    document.getElementById("shopBanner").src = DEFAULT_CONFIG.bannerUrl;
+    document.getElementById("shopProfile").src = DEFAULT_CONFIG.profileUrl;
+    renderContacts(DEFAULT_CONFIG.contacts);
+    renderCategories();
+    renderPosts();
+
+    // ซิงก์ข้อมูลร้านค้าจาก Firestore
+    db.collection(SITE_DOC[0]).doc(SITE_DOC[1]).onSnapshot(doc => {
+      if (!doc.exists) return;
+      const d = doc.data();
+      if (d.shopName) {
+        document.getElementById("shopName").textContent = d.shopName;
+        document.getElementById("pageTitle").textContent = d.shopName;
+      }
+      if (d.shopBio) {
+        document.getElementById("shopBio").textContent = d.shopBio;
+      }
+      if (d.bannerUrl) {
+        document.getElementById("shopBanner").src = d.bannerUrl;
+      }
+      if (d.profileUrl) {
+        document.getElementById("shopProfile").src = d.profileUrl;
+      }
+      if (Array.isArray(d.contacts)) {
+        renderContacts(d.contacts);
+      }
+      if (d.musicUrl && audioEl.src !== d.musicUrl) {
+        audioEl.src = d.musicUrl;
+      }
+    });
+
+    // ซิงก์หมวดหมู่จาก Firestore
+    db.collection(CATS_COL).orderBy("order", "asc").onSnapshot(snap => {
+      if (!hasFirebaseCategories && snap.empty) {
+        categoriesList = [...DEFAULT_CATEGORIES];
+      } else {
+        hasFirebaseCategories = true;
+        categoriesList = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      }
+      renderCategories();
+      renderPosts();
+    });
+
+    // ซิงก์โพสต์จาก Firestore
+    db.collection(POSTS_COL).onSnapshot(snap => {
+      if (!hasFirebasePosts && snap.empty) {
+        postsList = [...DEFAULT_POSTS];
+      } else {
+        hasFirebasePosts = true;
+        postsList = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        postsList.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      }
+      renderPosts();
+    });
+
+    // สร้างลูกเล่นหิมะคริสต์มาสลอยไปมา
+    const snowLayer = document.getElementById("snowLayer");
+    for (let i = 0; i < 24; i++) {
+      const flake = document.createElement("span");
+      flake.className = "xmas-flake";
+      const size = 5 + Math.random() * 6;
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${Math.random() * 96}vw`;
+      flake.style.animationDuration = `${8 + Math.random() * 9}s`;
+      flake.style.animationDelay = `${Math.random() * 8}s`;
+      snowLayer.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
