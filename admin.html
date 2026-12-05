@@ -246,7 +246,8 @@
         <button type="button" class="tab-btn active" onclick="switchPanel('shop', this)">1. โปรไฟล์ & ช่องทางติดต่อ</button>
         <button type="button" class="tab-btn" onclick="switchPanel('categories', this)">2. หมวดหมู่</button>
         <button type="button" class="tab-btn" onclick="switchPanel('posts', this)">3. โพสต์สินค้า</button>
-        <button type="button" class="tab-btn" onclick="switchPanel('adminAcc', this)">4. บัญชีแอดมิน</button>
+        <button type="button" class="tab-btn" onclick="switchPanel('reviews', this)">4. รีวิวลูกค้า</button>
+        <button type="button" class="tab-btn" onclick="switchPanel('adminAcc', this)">5. บัญชีแอดมิน</button>
       </div>
 
       <!-- 1. โปรไฟล์ร้าน & ช่องทางติดต่อ (สูงสุด 3 ลิงก์) -->
@@ -348,7 +349,39 @@
         </div>
       </div>
 
-      <!-- 4. ข้อมูลบัญชีแอดมิน -->
+      <!-- 4. จัดการรีวิวลูกค้า 2 หน้า -->
+      <div class="tab-panel" id="panel-reviews">
+        <div class="card">
+          <div class="title">จัดการรีวิวเครดิต (2 หน้า)</div>
+
+          <div class="field-group">
+            <label class="field-label">ชื่อผู้รีวิว</label>
+            <input type="text" id="adminReviewAuthor" class="input-box" placeholder="ชื่อลูกค้า">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">เลือกหน้าที่จะแสดง</label>
+            <select id="adminReviewPage" class="select-box">
+              <option value="1">หน้า 1</option>
+              <option value="2">หน้า 2</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">ข้อความรีวิว</label>
+            <textarea id="adminReviewComment" class="textarea-box" placeholder="ข้อความรีวิวเครดิต"></textarea>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="adminAddReview()">+ เพิ่มรีวิวเครดิต</button>
+        </div>
+
+        <div class="card">
+          <div class="title">รายการรีวิวทั้งหมด</div>
+          <div id="adminReviewsList"></div>
+        </div>
+      </div>
+
+      <!-- 5. ข้อมูลบัญชีแอดมิน -->
       <div class="tab-panel" id="panel-adminAcc">
         <div class="card">
           <div class="title">ตั้งค่าบัญชีแอดมิน</div>
@@ -387,6 +420,7 @@
     const ADMIN_DOC = ["princess_xmas_site", "admin"];
     const CATS_COL = "princess_xmas_categories";
     const POSTS_COL = "princess_xmas_posts";
+    const REVIEWS_COL = "princess_xmas_reviews";
 
     let adminEmail = "dearnutchanan@gmail.com";
     let adminPass = "0958980718";
@@ -399,11 +433,16 @@
       {
         label: "โอเพ่นแชท ถุงยาง บุหรี่",
         url: "https://line.me/ti/g2/LvvXu46TnClgkSntOgppjfEB6h8OgH2P7NGYBA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+      },
+      {
+        label: "Facebook",
+        url: "https://www.facebook.com/profile.php?id=100070216034252"
       }
     ];
 
     let categoriesData = [];
     let postsData = [];
+    let reviewsData = [];
 
     function escapeHTML(str) {
       return String(str || "")
@@ -417,7 +456,6 @@
       return escapeHTML(str).replace(/'/g, "&#39;");
     }
 
-    // โหลดข้อมูลบัญชีแอดมินจาก Firestore หากมีการอัปเดต
     db.collection(ADMIN_DOC[0]).doc(ADMIN_DOC[1]).onSnapshot(doc => {
       if (!doc.exists) return;
       const d = doc.data();
@@ -435,6 +473,7 @@
         loadShopConfig();
         listenCategoriesAdmin();
         listenPostsAdmin();
+        listenReviewsAdmin();
         document.getElementById("accEmailInput").value = adminEmail;
       } else {
         alert("อีเมลหรือรหัสผ่านไม่ถูกต้องค่ะ");
@@ -520,6 +559,7 @@
         profileUrl: document.getElementById("cfgProfileUrl").value.trim(),
         musicUrl: document.getElementById("cfgMusicUrl").value.trim(),
         contacts: cleanContacts,
+        updatedAtSec: Math.floor(Date.now() / 1000),
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       };
 
@@ -608,7 +648,7 @@
     function listenPostsAdmin() {
       db.collection(POSTS_COL).onSnapshot(snap => {
         postsData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        postsData.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        postsData.sort((a, b) => (b.createdAt?.seconds || b.createdAtSec || 0) - (a.createdAt?.seconds || a.createdAtSec || 0));
         renderAdminPostsList();
       });
     }
@@ -623,12 +663,14 @@
       if (!categoryId) return alert("กรุณาเลือกหมวดหมู่ค่ะ");
       if (!title || !imageUrl) return alert("กรุณากรอกชื่อสินค้าและลิงก์รูปภาพค่ะ");
 
+      const nowSec = Math.floor(Date.now() / 1000);
       await db.collection(POSTS_COL).add({
         categoryId,
         title,
         price,
         imageUrl,
         description,
+        createdAtSec: nowSec,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
 
@@ -672,6 +714,60 @@
     async function deletePost(postId) {
       if (!confirm("ต้องการลบโพสต์นี้ใช่ไหมคะ?")) return;
       await db.collection(POSTS_COL).doc(postId).delete();
+    }
+
+    // จัดการรีวิวลูกค้า 2 หน้า
+    function listenReviewsAdmin() {
+      db.collection(REVIEWS_COL).onSnapshot(snap => {
+        reviewsData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        reviewsData.sort((a, b) => (b.createdAt?.seconds || b.createdAtSec || 0) - (a.createdAt?.seconds || a.createdAtSec || 0));
+        renderAdminReviewsList();
+      });
+    }
+
+    async function adminAddReview() {
+      const author = document.getElementById("adminReviewAuthor").value.trim() || "ลูกค้า";
+      const page = Number(document.getElementById("adminReviewPage").value) === 2 ? 2 : 1;
+      const comment = document.getElementById("adminReviewComment").value.trim();
+
+      if (!comment) return alert("กรุณากรอกข้อความรีวิวก่อนค่ะ");
+
+      const nowSec = Math.floor(Date.now() / 1000);
+      await db.collection(REVIEWS_COL).add({
+        author,
+        page,
+        comment,
+        createdAtSec: nowSec,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      document.getElementById("adminReviewAuthor").value = "";
+      document.getElementById("adminReviewComment").value = "";
+      alert("เพิ่มรีวิวเรียบร้อยแล้วค่ะ");
+    }
+
+    function renderAdminReviewsList() {
+      const box = document.getElementById("adminReviewsList");
+      if (!reviewsData.length) {
+        box.innerHTML = `<p style="text-align:center; font-size:13px; color:var(--text-sub); padding:16px;">ยังไม่มีรีวิวในระบบค่ะ</p>`;
+        return;
+      }
+
+      box.innerHTML = reviewsData.map(r => `
+        <div class="item-box" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <strong style="font-size:13.5px; color:var(--xmas-red);">${escapeHTML(r.author || "ลูกค้า")}</strong>
+            <span style="font-size:11px; color:var(--xmas-green); font-weight:700; margin-left:6px;">[หน้า ${Number(r.page) === 2 ? 2 : 1}]</span>
+            <div style="font-size:12.5px; color:var(--text-main); margin-top:4px; white-space:pre-line;">${escapeHTML(r.comment || "")}</div>
+          </div>
+          <button type="button" class="btn-danger-sm" onclick="deleteReview('${escapeAttr(r.id)}')">ลบ</button>
+        </div>
+      `).join("");
+    }
+
+    async function deleteReview(reviewId) {
+      if (!confirm("ต้องการลบรีวิวนี้ใช่ไหมคะ?")) return;
+      await db.collection(REVIEWS_COL).doc(reviewId).delete();
     }
 
     async function saveAdminAccount() {
